@@ -1,0 +1,34 @@
+function valyutaKonvertatsiya() {
+    // 1-mezon: Joriy kurs qiymatlarini belgilash (2026-yil iyun oyi holatiga ko'ra taxminiy kurslar)
+    const kursUSD = 11975.29; // 1 AQSH dollari = ~11975 so'm
+    const kursEUR = 13862.00; // 1 Yevro = ~13862 so'm
+    const kursRUB = 159.50;   // 1 Rubl = ~159.50 so'm
+
+    // 2-mezon: Foydalanuvchidan istalgan summani kiritishni so'rash
+    let kiritilganSumma = prompt("Konvertatsiya qilish uchun O'zbek so'midagi summani kiriting (masalan: 100000):");
+    let summaUZS = parseFloat(kiritilganSumma);
+
+    // Kiritilgan qiymat raqam ekanligini va noldan katta ekanligini tekshirish
+    if (isNaN(summaUZS) || summaUZS < 0) {
+        alert("Xatolik: Iltimos, to'g'ri musbat son kiriting!");
+        return; // Dasturni to'xtatish
+    }
+
+    // Hisoblash (so'mni valyuta kursiga bo'lish orqali topiladi)
+    let natijaUSD = summaUZS / kursUSD;
+    let natijaEUR = summaUZS / kursEUR;
+    let natijaRUB = summaUZS / kursRUB;
+
+    // 3-mezon: Natijalarni ikkita kasrli raqam bilan to'g'rilash (.toFixed(2))
+    let xabar = summaUZS.toLocaleString() + " so'm quyidagilarga teng:\n\n" +
+                "🇺🇸 AQSH dollari: $" + natijaUSD.toFixed(2) + "\n" +
+                "🇪🇺 Yevro: €" + natijaEUR.toFixed(2) + "\n" +
+                "🇷🇺 Rossiya rubli: ₽" + natijaRUB.toFixed(2);
+
+    // Natijani foydalanuvchiga alert orqali ko'rsatish
+    alert(xabar);
+    console.log(xabar);
+}
+
+// Dasturni ishga tushirish
+valyutaKonvertatsiya();
